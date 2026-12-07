@@ -16,6 +16,30 @@ To write a PYTHON program for socket for HTTP for web page upload and download
 6.Stop the program
 <BR>
 ## Program 
+~~~
+import socket
+
+s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+
+host = "example.com"
+port = 80
+
+s.connect((host, port))
+
+request = "GET / HTTP/1.1\r\nHost: example.com\r\nConnection: close\r\n\r\n"
+
+s.send(request.encode())
+
+response = s.recv(4096).decode(errors="replace")
+
+print("HTTP Response:")
+print(response)
+
+s.close()
+~~~
 ## OUTPUT
+<img width="1386" height="708" alt="Screenshot 2026-12-03 142325" src="https://github.com/user-attachments/assets/25ef738d-0df1-459e-bc52-ec54105e0869" />
+
+
 ## Result
 Thus the socket for HTTP for web page upload and download created and Executed
